@@ -8,11 +8,11 @@
 
 For educational purposes only. Please support the original work! ⚠️
 
-**面向 iOS 与 Android 的多音源音乐客户端**
+**面向 iOS 的多音源音乐客户端**
 
-iOS 原生 SwiftUI · LX User API 音源 · Android LX Music Mobile
+iOS 原生 SwiftUI · LX User API 音源
 
-[![Platform](https://img.shields.io/badge/platform-iOS%2016%2B%20%7C%20Android-blue?logo=apple)](#构建)
+[![Platform](https://img.shields.io/badge/platform-iOS%2016%2B-blue?logo=apple)](#构建)
 [![LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-orange)](LICENSE)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-orange)](COPYING)
 
@@ -20,7 +20,7 @@ iOS 原生 SwiftUI · LX User API 音源 · Android LX Music Mobile
 
 [English](README.md) · **简体中文**
 
-Moumusic 是一个独立的跨平台音乐客户端：iOS 以 Kumone 的原生 SwiftUI 播放体验为基础，Android 使用 LX Music Mobile 客户端和音源协议。目录、推荐、搜索和歌单用于发现音乐，实际播放由用户自行导入并启用的 LX User API 音源完成。
+Moumusic 是一个独立的 iOS 音乐客户端：以 Kumone 的原生 SwiftUI 播放体验为基础，使用 LX Music Mobile 的音源协议。目录、推荐、搜索和歌单用于发现音乐，实际播放由用户自行导入并启用的 LX User API 音源完成。
 
 > 本项目不内置或分发第三方音源地址，也不提供网易云登录。请只添加你有权使用的音源，并遵守相关服务条款和版权规定。
 
@@ -33,12 +33,11 @@ Moumusic 是一个独立的跨平台音乐客户端：iOS 以 Kumone 的原生 S
 - iOS 原生播放页、播放队列、同步歌词、锁屏控制和控制中心播放控制；CarPlay（需 Apple 授权后可选启用）
 - WidgetKit 当前歌词小组件，支持主屏幕和锁屏
 - 网易云公开目录：推荐、发现、歌单、评论和歌单导入
-- Android LX Music Mobile 原生音源管理、搜索、歌词、下载和播放
 - 简体中文与英文界面
 
 ## 添加音源
 
-iOS：进入 **我的 → 设置 → LX 音源**，选择 **从文件导入** 或 **从在线链接导入**，然后选择并检测音源。Android 使用 LX Music Mobile 原有的音源管理页面。
+进入 **我的 → 设置 → LX 音源**，选择 **从文件导入** 或 **从在线链接导入**，然后选择并检测音源。
 
 仓库不会预置第三方音源地址。用户导入的音源属于用户配置，请自行确认来源合法并遵守相关平台规定。
 
@@ -47,16 +46,6 @@ iOS：进入 **我的 → 设置 → LX 音源**，选择 **从文件导入** �
 从 [Releases](https://github.com/jiajia2222/Moumusic/releases) 下载最新构建。iOS 发布的是未签名 IPA，需要使用自己的证书、AltStore、SideStore、TrollStore 或其他侧载工具安装。
 
 ## 构建
-
-### Android
-
-```sh
-cd platforms/android
-npm ci
-npm run pack:android
-```
-
-### iOS
 
 需要 macOS 和 Xcode。工程使用 XcodeGen 生成 App 与 WidgetKit 扩展：
 
@@ -100,13 +89,12 @@ platforms/ios/
 ├── ios/MoumusicWidget/    WidgetKit 当前歌词扩展
 ├── Scripts/               iOS 打包和发布脚本
 └── docs/                  图标和产品截图
-platforms/android/         LX Music Mobile React Native 客户端
 ```
 
 ## 上游项目
 
 - [Kumone](https://github.com/missuo/kumone)：原生 SwiftUI 音乐客户端基础和 iOS 界面方向
-- [LX Music Mobile](https://github.com/lyswhut/lx-music-mobile)：音源协议和 Android 客户端
+- [LX Music Mobile](https://github.com/lyswhut/lx-music-mobile)：音源协议
 
 Moumusic 的修改范围见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，上游代码和资源继续遵守各自原始许可证。
 

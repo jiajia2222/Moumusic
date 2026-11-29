@@ -5,15 +5,15 @@
 # Moumusic
 
 
-**A source-driven music client for iOS and Android**
+**A source-driven music client for iOS**
 
-SwiftUI on iOS · LX User API sources · LX Music Mobile on Android
+SwiftUI · LX User API sources
 
 仅供学习，请支持正版！⚠️
 
 For educational purposes only. Please support the original work! ⚠️
 
-[![Platform](https://img.shields.io/badge/platform-iOS%2016%2B%20%7C%20Android-blue?logo=apple)](#build)
+[![Platform](https://img.shields.io/badge/platform-iOS%2016%2B-blue?logo=apple)](#build)
 [![Swift](https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white)](platforms/ios/Package.swift)
 [![LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-orange)](LICENSE)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-orange)](COPYING)
@@ -25,7 +25,7 @@ For educational purposes only. Please support the original work! ⚠️
 **official website**：
 https://music.nadev.xyz
 
-Moumusic is an independent cross-platform music client. It uses Kumone's native SwiftUI experience as the iOS foundation and LX Music Mobile's source protocol and Android client. Public catalog data is used for discovery; audio playback is resolved through LX User API sources imported and enabled by the user.
+Moumusic is an independent iOS music client. It uses Kumone's native SwiftUI experience as the foundation and LX Music Mobile's source protocol. Public catalog data is used for discovery; audio playback is resolved through LX User API sources imported and enabled by the user.
 
 > Moumusic does not bundle third-party source URLs or provide NetEase login. Add only sources you are authorized to use and follow the terms and copyright rules of each service.
 
@@ -38,12 +38,11 @@ Moumusic is an independent cross-platform music client. It uses Kumone's native 
 - Native iOS player, queue, synced lyrics, lock-screen controls and Control Center playback controls
 - WidgetKit current-lyrics widget for Home Screen and Lock Screen
 - Public NetEase catalog: recommendations, discovery, playlists, comments and playlist import
-- Native LX Music Mobile Android source management, search, lyrics, downloads and playback
 - Simplified Chinese and English interfaces
 
 ## Add a source
 
-On iOS, open **Library → Settings → LX Sources**, choose **Import from File** or **Import from Online URL**, then select and test the source. On Android, use the original LX Music Mobile source-management page.
+On iOS, open **Library → Settings → LX Sources**, choose **Import from File** or **Import from Online URL**, then select and test the source.
 
 The app intentionally does not ship a default third-party provider URL. Imported sources are user configuration and remain the user's responsibility.
 
@@ -52,16 +51,6 @@ The app intentionally does not ship a default third-party provider URL. Imported
 Download the latest builds from [Releases](https://github.com/jiajia2222/Moumusic/releases). iOS releases are unsigned IPAs and must be installed with your own certificate, AltStore, SideStore, TrollStore or another sideloading tool.
 
 ## Build
-
-### Android
-
-```sh
-cd platforms/android
-npm ci
-npm run pack:android
-```
-
-### iOS
 
 Requires macOS and Xcode. XcodeGen is used to generate the app and WidgetKit extension targets:
 
@@ -86,13 +75,12 @@ platforms/ios/
 ├── ios/MoumusicWidget/    WidgetKit current-lyrics extension
 ├── Scripts/               iOS packaging and release helpers
 └── docs/                  Icon and product screenshots
-platforms/android/         LX Music Mobile React Native client
 ```
 
 ## Upstream projects
 
 - [Kumone](https://github.com/missuo/kumone) — native SwiftUI music client foundation and iOS UI direction
-- [LX Music Mobile](https://github.com/lyswhut/lx-music-mobile) — source protocol and Android client
+- [LX Music Mobile](https://github.com/lyswhut/lx-music-mobile) — source protocol
 
 Moumusic-specific changes are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Upstream code and assets retain their original license obligations.
 
