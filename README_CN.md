@@ -12,7 +12,8 @@ For educational purposes only. Please support the original work! ⚠️
 
 iOS 原生 SwiftUI · LX User API 音源
 
-[![Platform](https://img.shields.io/badge/platform-iOS%2016%2B-blue?logo=apple)](#构建)
+[![Platform](https://img.shields.io/badge/iOS-26%2B-blue?logo=apple)](#系统要求)
+[![Compatibility](https://img.shields.io/badge/iOS%20Compat-15--18-blue?logo=apple)](#系统要求)
 [![LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-orange)](LICENSE)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-orange)](COPYING)
 
@@ -24,13 +25,17 @@ Moumusic 是一个独立的 iOS 音乐客户端：以 Kumone 的原生 SwiftUI �
 
 > 本项目不内置或分发第三方音源地址，也不提供网易云登录。请只添加你有权使用的音源，并遵守相关服务条款和版权规定。
 
+> [!NOTE]
+> Android 版本已停止维护，历史源码仍保留在 `platforms/android`。Moumusic 目前专注于 iOS。
+
 ## 功能
 
 - 从 JSON、JavaScript 或在线链接导入 LX User API 音源
 - 音源可用性检测、启用、切换和删除
 - 酷我、酷狗、QQ 音乐、网易云、咪咕及 LX 聚合搜索
 - 通过用户音源解析播放、歌词、封面和音质选择
-- iOS 原生播放页、播放队列、同步歌词、锁屏控制和控制中心播放控制；CarPlay（需 Apple 授权后可选启用）
+- iOS 原生播放页、播放队列、同步歌词、锁屏控制和控制中心播放控制
+- 🚗 **CarPlay（可选）** — 支持车载音乐播放，需获得 Apple CarPlay Audio 授权，默认不启用。
 - WidgetKit 当前歌词小组件，支持主屏幕和锁屏
 - 网易云公开目录：推荐、发现、歌单、评论和歌单导入
 - 简体中文与英文界面
@@ -45,6 +50,13 @@ Moumusic 是一个独立的 iOS 音乐客户端：以 Kumone 的原生 SwiftUI �
 
 从 [Releases](https://github.com/jiajia2222/Moumusic/releases) 下载最新构建。iOS 发布的是未签名 IPA，需要使用自己的证书、AltStore、SideStore、TrollStore 或其他侧载工具安装。
 
+### 系统要求
+
+- iOS 26+：完整版。
+- iOS 15–18：兼容版。
+
+兼容版的部分功能及界面效果可能存在差异。
+
 ## 构建
 
 需要 macOS 和 Xcode。工程使用 XcodeGen 生成 App 与 WidgetKit 扩展：
@@ -57,7 +69,9 @@ xcodebuild -project KumoneIOS.xcodeproj -scheme KumoneIOS -configuration Release
 
 #### CarPlay（可选）
 
-iOS 工程已同步 Kumone 0.3.16 的 CarPlay 播放队列、随机/循环、专辑与歌手跳转。由于 `com.apple.developer.carplay-audio` 是 Apple 受限能力，默认构建不会声明 CarPlay，也不会影响普通未签名 IPA。只有已经获得 Apple CarPlay Audio 授权、并使用匹配 App ID 与描述文件时，才在 `platforms/ios` 执行：
+CarPlay 音频集成可选启用，支持播放队列、随机/循环及专辑与歌手跳转。需获得 Apple 对受限能力 `com.apple.developer.carplay-audio` 的授权，并使用匹配的 App ID 与描述文件。普通构建默认不启用 CarPlay。
+
+启用 CarPlay 并构建：
 
 ```sh
 cd platforms/ios

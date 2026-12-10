@@ -8,7 +8,8 @@
 
 SwiftUI · LX User API sources
 
-[![Platform](https://img.shields.io/badge/platform-iOS%2016%2B-blue?logo=apple)](#build)
+[![Platform](https://img.shields.io/badge/iOS-26%2B-blue?logo=apple)](#system-requirements)
+[![Compatibility](https://img.shields.io/badge/iOS%20Compat-15--18-blue?logo=apple)](#system-requirements)
 [![Swift](https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white)](platforms/ios/Package.swift)
 [![LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-orange)](LICENSE)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-orange)](COPYING)
@@ -21,13 +22,17 @@ Moumusic is an independent iOS music client. It uses Kumone's native SwiftUI exp
 
 > Moumusic does not bundle third-party source URLs or provide NetEase login. Add only sources you are authorized to use and follow the terms and copyright rules of each service.
 
+> [!NOTE]
+> The Android edition is no longer maintained. Historical source code remains in `platforms/android`. Moumusic now focuses on iOS.
+
 ## Features
 
 - LX User API source import from JSON, JavaScript or an online URL
 - Source availability checks, enable/switch/delete management
 - Kuwo, Kugou, QQ Music, NetEase, Migu and aggregate search
 - Source-resolved playback with lyrics, artwork and quality selection
-- Native iOS player, queue, synced lyrics, lock-screen controls and Control Center playback controls; optional CarPlay after Apple approval
+- Native iOS player, queue, synced lyrics, lock-screen controls and Control Center playback controls
+- 🚗 **CarPlay (optional)** — in-car music playback, requires Apple CarPlay Audio approval and is disabled by default.
 - WidgetKit current-lyrics widget for Home Screen and Lock Screen
 - Public NetEase catalog: recommendations, discovery, playlists, comments and playlist import
 - Simplified Chinese and English interfaces
@@ -42,6 +47,13 @@ The app intentionally does not ship a default third-party provider URL. Imported
 
 Download the latest builds from [Releases](https://github.com/jiajia2222/Moumusic/releases). iOS releases are unsigned IPAs and must be installed with your own certificate, AltStore, SideStore, TrollStore or another sideloading tool.
 
+### System requirements
+
+- iOS 26+: Full edition.
+- iOS 15–18: Compatibility edition.
+
+Some features and visual effects may differ in the compatibility edition.
+
 ## Build
 
 Requires macOS and Xcode. XcodeGen is used to generate the app and WidgetKit extension targets:
@@ -54,7 +66,9 @@ xcodebuild -project KumoneIOS.xcodeproj -scheme KumoneIOS -configuration Release
 
 #### CarPlay (optional)
 
-The iOS target now includes Kumone 0.3.16's CarPlay playback queue, shuffle/repeat controls, and album/artist navigation. Because `com.apple.developer.carplay-audio` is a restricted Apple capability, the default build does not declare CarPlay and ordinary unsigned IPAs are unaffected. Only use this mode with an App ID and provisioning profile that have Apple CarPlay Audio approval:
+CarPlay audio integration is opt-in, with playback queue, shuffle/repeat controls and album/artist navigation. Apple approval for the restricted `com.apple.developer.carplay-audio` entitlement and a matching App ID and provisioning profile are required. Standard builds do not enable CarPlay.
+
+To enable CarPlay and build:
 
 ```sh
 cd platforms/ios
